@@ -3,1262 +3,1124 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eimun Akit Purti — Full-Stack &amp; Mobile Engineer</title>
-  <meta name="description" content="Interactive portfolio of Eimun Akit Purti — Full-Stack & Mobile Developer building offline-first mobile apps, low-latency backends, and scalable web architectures." />
+  <title>Eimun Akit Purti — Design-Minded Full-Stack &amp; Mobile Engineer</title>
+  <meta name="description" content="Portfolio of Eimun Akit Purti — Full-Stack & Mobile Engineer crafting offline-first systems, low-latency backends, and thoughtful interfaces." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070a0f;
-      --bg-elevated: #0d121b;
-      --card: rgba(16, 22, 33, 0.78);
-      --card-solid: #101621;
-      --card-hover: #151e2c;
+      --bg: #08090c;
+      --surface: rgba(18, 21, 28, 0.75);
+      --surface-solid: #12151c;
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --subtle: #64748b;
-      --accent: #22c55e;
-      --accent-bright: #4ade80;
-      --accent-glow: rgba(34, 197, 94, 0.14);
-      --blue: #38bdf8;
-      --nav-bg: rgba(7, 10, 15, 0.78);
-      --code-bg: #090d14;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --text: #ededef;
+      --muted: #8f96a3;
+      --subtle: #5c6370;
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.12);
+      --blue: #60a5fa;
+      --dock-bg: rgba(20, 23, 31, 0.8);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
     [data-theme="light"] {
-      --bg: #f8fafc;
-      --bg-elevated: #ffffff;
-      --card: rgba(255, 255, 255, 0.92);
-      --card-solid: #ffffff;
-      --card-hover: #f1f5f9;
-      --border: rgba(15, 23, 42, 0.09);
-      --border-strong: rgba(15, 23, 42, 0.18);
-      --text: #0f172a;
-      --muted: #475569;
-      --subtle: #64748b;
-      --accent: #16a34a;
-      --accent-bright: #15803d;
-      --accent-glow: rgba(22, 163, 74, 0.1);
-      --blue: #0284c7;
-      --nav-bg: rgba(248, 250, 252, 0.85);
-      --code-bg: #0f172a;
-      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      --bg: #faf9f6;
+      --surface: rgba(255, 255, 255, 0.85);
+      --surface-solid: #ffffff;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text: #111317;
+      --muted: #555b66;
+      --subtle: #7c828d;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.1);
+      --blue: #2563eb;
+      --dock-bg: rgba(255, 255, 255, 0.85);
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
+      padding-bottom: 100px;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
     a { color: inherit; text-decoration: none; }
     .mono { font-family: 'JetBrains Mono', monospace; }
+    .serif-italic {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+    }
 
-    /* Scroll Progress Bar */
-    .scroll-progress {
+    /* Ambient Spotlight & Scroll Progress */
+    .scroll-bar {
       position: fixed;
       top: 0;
       left: 0;
-      height: 3px;
+      height: 2px;
       width: 0%;
       background: linear-gradient(90deg, var(--accent), var(--blue));
-      z-index: 100;
-      transition: width 0.08s linear;
-    }
-
-    /* Interactive Cursor Spotlight + Grid */
-    .bg-mesh {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      background-image:
-        linear-gradient(to right, var(--border) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse 85% 75% at 50% 18%, #000 40%, transparent 100%);
+      z-index: 200;
     }
     .spotlight {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 20%), rgba(34, 197, 94, 0.11), transparent 45%);
+      background: radial-gradient(650px circle at var(--mx, 50%) var(--my, 15%), rgba(52, 211, 153, 0.08), transparent 45%);
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Sticky Glass Navbar */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--nav-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
+    /* Minimal Editorial Top Header */
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 64px;
-    }
-    .logo {
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: -0.4px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .logo-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
-    }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .nav-links {
-      display: flex;
-      gap: 20px;
-      font-size: 13.5px;
-      font-weight: 600;
+      padding: 28px 0 18px;
+      font-size: 13px;
       color: var(--muted);
-      margin-right: 6px;
     }
-    .nav-links a:hover { color: var(--text); }
-    .cmd-trigger, .theme-btn {
-      background: var(--card-solid);
-      border: 1px solid var(--border-strong);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
       color: var(--text);
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 12.5px;
-      font-weight: 600;
-      font-family: inherit;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s;
     }
-    .cmd-trigger:hover, .theme-btn:hover { border-color: var(--accent); }
-    .kbd {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: rgba(148, 163, 184, 0.14);
-      color: var(--muted);
-    }
-
-    /* Hero */
-    .hero { padding: 68px 0 56px; }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 36px;
-      align-items: center;
-    }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--accent-glow);
-      color: var(--accent-bright);
-      border: 1px solid rgba(34, 197, 94, 0.28);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-    .pulse {
+    .live-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
       animation: pulse 2s infinite;
     }
     @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
-      50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.25); }
     }
-    h1 {
-      font-size: clamp(32px, 4.1vw, 48px);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -1.1px;
-      margin-bottom: 14px;
+    .top-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
     }
-    .grad-text {
-      background: linear-gradient(120deg, var(--accent-bright), var(--blue));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .type-cursor {
-      display: inline-block;
-      width: 3px;
-      height: 0.9em;
-      background: var(--accent-bright);
-      margin-left: 3px;
-      vertical-align: -2px;
-      animation: blink 0.9s infinite;
-    }
-    @keyframes blink { 50% { opacity: 0; } }
 
-    .hero-sub {
-      font-size: 16px;
-      color: var(--muted);
-      max-width: 540px;
-      margin-bottom: 24px;
-      line-height: 1.65;
+    /* Bento Hero */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 16px;
+      margin-top: 12px;
     }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn {
+
+    .bento {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .bento:hover { border-color: var(--border-strong); }
+
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    .hero-copy {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-top: 14px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 10px;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
       font-weight: 600;
-      font-size: 13.5px;
       border: 1px solid var(--border-strong);
-      background: var(--card-solid);
+      background: var(--surface-solid);
       color: var(--text);
       cursor: pointer;
       font-family: inherit;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
-    .btn:hover {
-      transform: translateY(-2px);
+    .pill-btn:hover {
       border-color: var(--accent);
-      background: var(--card-hover);
+      transform: translateY(-1px);
     }
-    .btn.primary {
+    .pill-btn.primary {
       background: var(--accent);
       border-color: var(--accent);
-      color: #041208;
+      color: #062118;
       font-weight: 700;
     }
-    .btn.primary:hover { background: var(--accent-bright); }
 
-    /* Interactive Terminal */
-    .terminal-card {
-      background: var(--code-bg);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
+    /* Utility & Canvas Stack on Hero Right */
+    .hero-side {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 16px;
+    }
+    .status-card {
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .clock-time {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .clock-sub { font-size: 12px; color: var(--muted); }
+
+    .canvas-card {
+      padding: 0;
+      position: relative;
       overflow: hidden;
-      color: #e2e8f0;
+      min-height: 200px;
       display: flex;
       flex-direction: column;
+      justify-content: flex-end;
     }
-    .term-bar {
+    #constellation {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+    .canvas-label {
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+      padding: 12px 16px;
+      font-size: 11.5px;
+      color: var(--muted);
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 11px 16px;
-      background: rgba(255, 255, 255, 0.04);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 12px;
-      color: #94a3b8;
+      background: linear-gradient(to top, var(--surface-solid), transparent);
     }
-    .dots { display: flex; gap: 6px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; }
-    .dot.r { background: #ef4444; }
-    .dot.y { background: #f59e0b; }
-    .dot.g { background: #22c55e; }
+
+    /* Terminal + Metrics Row */
+    .mid-bento {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .terminal {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #0b0d12;
+      color: #e2e8f0;
+    }
+    .term-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11.5px;
+      color: #7c8596;
+    }
+    .term-dots { display: flex; gap: 6px; }
+    .tdot { width: 9px; height: 9px; border-radius: 50%; background: #333a47; }
+    .tdot.r { background: #ef4444; } .tdot.y { background: #f59e0b; } .tdot.g { background: #10b981; }
     .term-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      padding: 10px 14px;
+      padding: 9px 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      background: rgba(255, 255, 255, 0.02);
     }
     .t-chip {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 6px;
-      background: rgba(34, 197, 94, 0.1);
-      border: 1px solid rgba(34, 197, 94, 0.28);
-      color: #4ade80;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      color: var(--accent);
       cursor: pointer;
-      transition: all 0.15s;
     }
-    .t-chip:hover { background: #22c55e; color: #041208; }
-    .term-output {
-      padding: 14px 18px;
-      font-size: 12.4px;
-      line-height: 1.6;
-      height: 205px;
+    .t-chip:hover { background: var(--accent); color: #051b11; }
+    .term-out {
+      padding: 12px 16px;
+      font-size: 12px;
+      line-height: 1.55;
+      height: 135px;
       overflow-y: auto;
       white-space: pre-wrap;
     }
-    .term-input-row {
+    .term-form {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 16px;
+      padding: 9px 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.02);
     }
-    .term-prompt { color: #4ade80; font-size: 12.5px; font-weight: 700; }
-    .term-input {
+    .term-in {
       flex: 1;
       background: transparent;
       border: none;
       outline: none;
-      color: #f8fafc;
+      color: #fff;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
-    /* Metrics Bar */
-    .metrics-bar {
+    .stats-bento {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-top: 40px;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
-    .metric {
-      background: var(--card);
+    .stat-tile {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      backdrop-filter: blur(8px);
-      transition: border-color 0.2s;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .metric:hover { border-color: var(--accent); }
-    .metric-val { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
-    .metric-val span { color: var(--accent-bright); }
-    .metric-lbl { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .stat-num { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: var(--accent); }
+    .stat-lbl { font-size: 12.5px; color: var(--muted); line-height: 1.35; margin-top: 4px; }
 
-    /* Sections */
-    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    /* Section Headers */
+    .sec { margin-top: 64px; }
     .sec-head {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
+      align-items: baseline;
       flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 28px;
+      gap: 12px;
+      margin-bottom: 22px;
     }
-    .sec-kicker {
-      font-size: 12px;
+    .sec-title {
+      font-size: 22px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.6px;
-      color: var(--accent-bright);
-      margin-bottom: 6px;
+      letter-spacing: -0.02em;
     }
-    h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+    .sec-sub { font-size: 13.5px; color: var(--muted); }
 
-    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: transparent;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.15s;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--accent-glow);
-      color: var(--accent-bright);
-      border-color: rgba(34, 197, 94, 0.4);
-    }
-
-    /* Projects Grid with 3D tilt support */
-    .projects-grid {
+    /* Brittany Chiang Spotlight Dimming Effect on Projects */
+    .proj-list {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      perspective: 1000px;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .proj-list:hover .proj-card:not(:hover) {
+      opacity: 0.58;
     }
     .proj-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      transform-style: preserve-3d;
+      gap: 16px;
+      transition: opacity 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
     }
     .proj-card:hover {
       border-color: var(--border-strong);
-      box-shadow: var(--shadow);
+      transform: translateY(-2px);
     }
-    .proj-card.featured {
+    .proj-card.span-2 {
       grid-column: span 2;
-      background: linear-gradient(135deg, var(--card) 0%, var(--accent-glow) 100%);
-      border-color: rgba(34, 197, 94, 0.3);
+      background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 100%);
+      border-color: rgba(52, 211, 153, 0.24);
     }
     .proj-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      margin-bottom: 10px;
     }
-    .proj-badge {
+    .proj-name { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+    .proj-tag {
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: var(--accent-glow);
-      color: var(--accent-bright);
-      border: 1px solid rgba(34, 197, 94, 0.25);
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
       white-space: nowrap;
     }
-    .proj-title { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; }
-    .proj-desc { font-size: 14.5px; color: var(--muted); line-height: 1.6; }
+    .proj-desc { font-size: 14px; color: var(--muted); margin-top: 8px; }
 
-    /* Interactive TravelBuddy Mini-Simulator inside Flagship Card */
+    /* Mini Route Simulator */
     .sim-box {
-      margin-top: 16px;
-      background: var(--code-bg);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 14px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 18px;
-      color: #e2e8f0;
+      padding: 14px 16px;
     }
-    .sim-header {
+    [data-theme="light"] .sim-box { background: rgba(15, 23, 42, 0.04); }
+    .sim-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
-    .sim-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: #4ade80; }
-    .sim-cities { display: flex; flex-wrap: wrap; gap: 6px; }
-    .sim-city-btn {
+    .sim-cities { display: flex; gap: 6px; flex-wrap: wrap; }
+    .sim-btn {
       font-size: 11.5px;
       font-weight: 600;
       padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #cbd5e1;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
       cursor: pointer;
       font-family: inherit;
     }
-    .sim-city-btn.active {
-      background: #22c55e;
-      color: #041208;
-      border-color: #22c55e;
+    .sim-btn.active {
+      background: var(--accent);
+      color: #052014;
+      border-color: var(--accent);
     }
-    .sim-grid {
+    .sim-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
+      font-size: 13px;
     }
-    .sim-stat {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 10px;
-      padding: 10px 12px;
+    .sim-cell {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
     }
-    .sim-stat-lbl { font-size: 11px; color: #94a3b8; }
-    .sim-stat-val { font-size: 14px; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+    .sim-k { font-size: 10.5px; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.6px; }
+    .sim-v { font-weight: 600; margin-top: 2px; font-size: 13px; }
 
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
-    .tag {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 4px 10px;
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .chip {
+      font-size: 11.5px;
+      padding: 3px 9px;
       border-radius: 6px;
       background: rgba(148, 163, 184, 0.08);
       border: 1px solid var(--border);
-      color: var(--text);
+      color: var(--muted);
     }
-    .proj-links {
+    .links-row {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
       padding-top: 12px;
       border-top: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
     }
-    .proj-link { font-size: 13.5px; font-weight: 700; color: var(--accent-bright); }
-    .proj-link:hover { text-decoration: underline; }
-    .proj-link.secondary { color: var(--blue); }
+    .links-row a { color: var(--accent); display: inline-flex; align-items: center; gap: 4px; }
+    .links-row a:hover { text-decoration: underline; }
 
-    /* Engineering Bento & Skills */
-    .bento-grid, .skills-grid {
+    /* Minimalist Index List (Paco style) for Education & Milestones */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .index-list { border-top: 1px solid var(--border); }
+    .index-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 13px 4px;
+      border-bottom: 1px solid var(--border);
+      transition: padding-left 0.15s ease;
+    }
+    .index-row:hover { padding-left: 8px; }
+    .index-title { font-size: 14.5px; font-weight: 600; }
+    .index-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .index-year { font-size: 12px; color: var(--subtle); white-space: nowrap; }
+
+    /* Profiles Row */
+    .profiles {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      gap: 12px;
+      margin-top: 24px;
     }
-    .bento-card, .skill-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-    .bento-icon { font-size: 22px; margin-bottom: 6px; }
-    .bento-title { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
-    .bento-text { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
-    .skill-box h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent-bright); margin-bottom: 12px; }
-    .skill-pills { display: flex; flex-wrap: wrap; gap: 7px; }
-    .skill-pill {
-      font-size: 12.5px;
-      padding: 5px 10px;
-      border-radius: 7px;
-      background: rgba(148, 163, 184, 0.08);
-      border: 1px solid var(--border);
-      font-weight: 500;
-    }
-
-    /* Two Column: Education + Achievements */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .timeline { display: flex; flex-direction: column; gap: 14px; }
-    .t-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 12px;
-      padding: 16px 18px;
-    }
-    .t-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
-    .t-title { font-weight: 700; font-size: 15px; }
-    .t-meta { font-size: 12.5px; color: var(--accent-bright); font-weight: 600; white-space: nowrap; }
-    .t-sub { font-size: 13.5px; color: var(--muted); }
-
-    .profiles-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; }
-    .profile-card {
-      background: var(--card);
+    .prof-link {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 16px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: all 0.18s;
+      transition: border-color 0.18s, transform 0.18s;
     }
-    .profile-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .profile-name { font-weight: 700; font-size: 15px; }
-    .profile-handle { font-size: 12.5px; color: var(--muted); }
+    .prof-link:hover { border-color: var(--accent); transform: translateY(-2px); }
 
-    .contact-box {
-      background: linear-gradient(135deg, var(--card) 0%, var(--accent-glow) 100%);
+    /* Rauno-Style Floating Bottom Dock */
+    .dock-wrap {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+    }
+    .dock {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 18px;
+      background: var(--dock-bg);
       border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      padding: 36px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 24px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
     }
-    footer { padding: 32px 0; text-align: center; color: var(--subtle); font-size: 13px; }
+    .dock-item {
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .dock-item:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      transform: translateY(-3px) scale(1.04);
+    }
+    .dock-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border-strong);
+      margin: 0 2px;
+    }
 
-    /* Command Palette Modal (Cmd+K) */
+    /* Command Palette */
     .cmd-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: flex-start;
       justify-content: center;
-      padding-top: 12vh;
-      z-index: 200;
+      padding-top: 14vh;
+      z-index: 250;
     }
     .cmd-backdrop.open { display: flex; }
-    .cmd-modal {
-      width: min(560px, 92vw);
-      background: var(--card-solid);
+    .cmd-box {
+      width: min(540px, 92vw);
+      background: var(--surface-solid);
       border: 1px solid var(--border-strong);
       border-radius: 16px;
       box-shadow: var(--shadow);
       overflow: hidden;
     }
-    .cmd-input {
+    .cmd-in {
       width: 100%;
-      padding: 16px 20px;
+      padding: 15px 18px;
       background: transparent;
       border: none;
       border-bottom: 1px solid var(--border);
       color: var(--text);
-      font-size: 15px;
+      font-size: 14.5px;
       font-family: inherit;
       outline: none;
     }
-    .cmd-list { max-height: 300px; overflow-y: auto; padding: 8px; }
-    .cmd-item {
-      padding: 10px 14px;
+    .cmd-list { max-height: 280px; overflow-y: auto; padding: 8px; }
+    .cmd-row {
+      padding: 10px 12px;
       border-radius: 10px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      font-size: 13.5px;
       cursor: pointer;
-      font-size: 14px;
     }
-    .cmd-item:hover { background: var(--accent-glow); color: var(--accent-bright); }
-    .cmd-hint { font-size: 11.5px; color: var(--subtle); }
+    .cmd-row:hover { background: var(--accent-soft); color: var(--accent); }
 
     .toast {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
+      top: 20px;
+      right: 20px;
       background: var(--accent);
-      color: #041208;
-      padding: 10px 18px;
+      color: #052014;
+      padding: 9px 16px;
       border-radius: 10px;
+      font-size: 13px;
       font-weight: 700;
-      font-size: 13.5px;
-      box-shadow: var(--shadow);
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(-8px);
       pointer-events: none;
-      transition: all 0.22s ease;
-      z-index: 100;
+      transition: all 0.2s ease;
+      z-index: 300;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.45s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 900px) {
-      .hero-grid, .two-col, .projects-grid { grid-template-columns: 1fr; }
-      .proj-card.featured { grid-column: span 1; }
-      .metrics-bar, .bento-grid, .skills-grid, .profiles-grid { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { display: none; }
-    }
-    @media (max-width: 540px) {
-      .metrics-bar, .bento-grid, .skills-grid, .profiles-grid, .sim-grid { grid-template-columns: 1fr; }
-      .hero { padding: 48px 0 36px; }
+    @media (max-width: 860px) {
+      .hero-bento, .mid-bento, .proj-list, .two-col { grid-template-columns: 1fr; }
+      .proj-card.span-2 { grid-column: span 1; }
+      .profiles, .sim-row { grid-template-columns: repeat(2, 1fr); }
+      .dock-item span.lbl { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="scroll-progress" id="scrollProgress"></div>
-  <div class="bg-mesh"></div>
+  <div class="scroll-bar" id="scrollBar"></div>
   <div class="spotlight" id="spotlight"></div>
 
-  <nav>
-    <div class="container nav-inner">
-      <a href="#" class="logo"><span class="logo-dot"></span>eimun<span style="color: var(--accent-bright);">.dev</span></a>
-      <div class="nav-right">
-        <div class="nav-links">
-          <a href="#projects">Projects</a>
-          <a href="#architecture">Engineering</a>
-          <a href="#skills">Skills</a>
-          <a href="#background">Background</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <button class="cmd-trigger" id="openCmdBtn">⌘ Search <span class="kbd">⌘K</span></button>
-        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☀️ Light</button>
+  <div class="container">
+    <!-- Minimal Editorial Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="live-dot"></span>
+        <span>Eimun Akit Purti</span>
       </div>
-    </div>
-  </nav>
+      <div class="top-meta">
+        <span class="mono">B.Tech CSE &bull; 8.87 SGPA</span>
+        <span class="mono" style="color: var(--accent);">12.97° N, 77.59° E</span>
+      </div>
+    </header>
 
-  <header class="hero">
-    <div class="container">
-      <div class="hero-grid">
+    <!-- Bento Hero -->
+    <section class="hero-bento">
+      <div class="bento hero-main">
         <div>
-          <div class="status-pill"><span class="pulse"></span> Open to SWE &amp; Full-Stack Internships</div>
           <h1>
-            Eimun Akit Purti<br/>
-            <span class="grad-text" id="typeTarget">I build offline-first apps</span><span class="type-cursor"></span>
+            Engineering software that feels
+            <span class="serif-italic" style="color: var(--accent);">effortless,</span>
+            even <span class="serif-italic">offline.</span>
           </h1>
-          <p class="hero-sub">
-            Computer Science undergrad at <strong>Polaris School of Technology, Bengaluru</strong> (8.87 SGPA). I engineer offline-first mobile systems, sub-100ms backend caches, and tested full-stack products.
+          <p class="hero-copy">
+            I’m <strong>Eimun</strong>, a Full-Stack &amp; Mobile Engineer in Bengaluru. I build offline-first mobile routers, sub-100ms backend caches, and zero-dependency web systems.
           </p>
-          <div class="cta-row">
-            <a class="btn primary" href="#projects">Explore Projects ↓</a>
-            <a class="btn" href="https://www.linkedin.com/in/eimun-purti" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a class="btn" href="https://github.com/eimun" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <button class="btn" id="copyEmailBtn">📋 Copy Email</button>
-          </div>
         </div>
-
-        <!-- Interactive Terminal Widget -->
-        <div class="terminal-card">
-          <div class="term-bar">
-            <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-            <span class="mono">interactive — eimun.sh</span>
-          </div>
-          <div class="term-chips">
-            <button class="t-chip" data-cmd="whoami">whoami</button>
-            <button class="t-chip" data-cmd="projects">projects</button>
-            <button class="t-chip" data-cmd="stack">stack</button>
-            <button class="t-chip" data-cmd="awards">awards</button>
-            <button class="t-chip" data-cmd="clear">clear</button>
-          </div>
-          <div class="term-output mono" id="termOutput"></div>
-          <form class="term-input-row" id="termForm">
-            <span class="term-prompt mono">eimun@blr:~$</span>
-            <input class="term-input" id="termInput" type="text" placeholder="Type 'help', 'projects', or 'awards'..." autocomplete="off" />
-          </form>
+        <div class="hero-actions">
+          <a class="pill-btn primary" href="#projects">Selected Work ↓</a>
+          <button class="pill-btn" id="copyEmailBtn">📋 eimunakitpurti.2004@gmail.com</button>
+          <a class="pill-btn" href="https://www.linkedin.com/in/eimun-purti" target="_blank" rel="noreferrer">LinkedIn ↗</a>
         </div>
       </div>
 
-      <div class="metrics-bar reveal">
-        <div class="metric">
-          <div class="metric-val"><span>12</span> Cities</div>
-          <div class="metric-lbl">Scaled offline-first transit router</div>
+      <div class="hero-side">
+        <div class="bento status-card">
+          <div>
+            <div class="clock-time mono" id="istClock">--:--:--</div>
+            <div class="clock-sub">Bengaluru, India (IST)</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 12.5px; font-weight: 700; color: var(--accent);">Open to Work</div>
+            <div class="clock-sub">SWE Internships</div>
+          </div>
         </div>
-        <div class="metric">
-          <div class="metric-val"><span>160+</span> Tests</div>
-          <div class="metric-lbl">22 Jest suites at 100% pass rate</div>
-        </div>
-        <div class="metric">
-          <div class="metric-val"><span>3rd</span> Place</div>
-          <div class="metric-lbl">Lyzr Agentathon (₹40,000 Prize)</div>
-        </div>
-        <div class="metric">
-          <div class="metric-val"><span>1,200+</span> Devs</div>
-          <div class="metric-lbl">Co-organized Vibeathon 36h hackathon</div>
+
+        <div class="bento canvas-card">
+          <canvas id="constellation"></canvas>
+          <div class="canvas-label mono">
+            <span>Interactive Node Mesh</span>
+            <span>Move cursor ↗</span>
+          </div>
         </div>
       </div>
-    </div>
-  </header>
+    </section>
 
-  <section id="projects" class="reveal">
-    <div class="container">
+    <!-- Interactive Terminal + Impact Stats -->
+    <section class="mid-bento">
+      <div class="bento terminal">
+        <div class="term-top">
+          <div class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span></div>
+          <span class="mono">eimun.sh — interactive</span>
+        </div>
+        <div class="term-chips">
+          <button class="t-chip" data-cmd="whoami">whoami</button>
+          <button class="t-chip" data-cmd="projects">projects</button>
+          <button class="t-chip" data-cmd="stack">stack</button>
+          <button class="t-chip" data-cmd="awards">awards</button>
+          <button class="t-chip" data-cmd="clear">clear</button>
+        </div>
+        <div class="term-out mono" id="termOut"></div>
+        <form class="term-form" id="termForm">
+          <span class="mono" style="color: var(--accent); font-size: 12px;">~$</span>
+          <input class="term-in" id="termIn" placeholder="Type 'help', 'whoami', 'projects'..." autocomplete="off" />
+        </form>
+      </div>
+
+      <div class="stats-bento">
+        <div class="stat-tile">
+          <div class="stat-num">12</div>
+          <div class="stat-lbl">Indian cities scaled in TravelBuddy</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">160+</div>
+          <div class="stat-lbl">Passing Jest tests (&gt;80% coverage)</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">3rd</div>
+          <div class="stat-lbl">Lyzr Agentathon (₹40,000 prize)</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">1.2K+</div>
+          <div class="stat-lbl">Devs at Vibeathon (Co-organizer)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="sec" id="projects">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">Selected Work</div>
-          <h2>Production Projects</h2>
-        </div>
-        <div class="filter-row">
-          <button class="filter-btn active" data-filter="all">All (4)</button>
-          <button class="filter-btn" data-filter="mobile">Mobile &amp; Offline</button>
-          <button class="filter-btn" data-filter="fullstack">Full-Stack &amp; Data</button>
-          <button class="filter-btn" data-filter="ai">AI &amp; Automation</button>
+          <h2 class="sec-title">Selected <span class="serif-italic">Works</span></h2>
+          <p class="sec-sub">Hover any card to focus. Try the live transit simulator inside TravelBuddy.</p>
         </div>
       </div>
 
-      <div class="projects-grid">
-        <!-- Flagship Featured Project + Interactive Route Simulator -->
-        <article class="proj-card featured tilt-card" data-category="mobile fullstack">
+      <div class="proj-list">
+        <!-- Flagship TravelBuddy -->
+        <article class="proj-card span-2">
           <div>
             <div class="proj-top">
-              <h3 class="proj-title">TravelBuddy (TravelJournal) — Offline-First Urban Transit &amp; City Companion</h3>
-              <span class="proj-badge">Flagship • Live on Vultr</span>
+              <div class="proj-name">TravelBuddy — Offline-First Transit &amp; Heritage Companion</div>
+              <span class="proj-tag">Live on Vultr HTTPS</span>
             </div>
             <p class="proj-desc">
-              A pan-India multi-modal transit router, government-gazetted RTO fare protection shield, and living heritage companion engineered for travelers in unfamiliar cities and zero-signal zones.
+              End-to-end multi-modal urban transit router, official RTO meter shield, and city field guide across 12 Indian cities. Built with React Native, embedded SQLite (5 migrations), OSRM polylines, and deployed on Vultr Nginx + SSL.
             </p>
 
-            <!-- Interactive Live City & Tariff Preview -->
             <div class="sim-box">
-              <div class="sim-header">
-                <span class="sim-title">⚡ Live RTO &amp; Transit Preview (Try Switching Cities)</span>
+              <div class="sim-top">
+                <span class="mono" style="font-size: 11.5px; color: var(--accent);">LIVE TARRIFF &amp; TRANSIT PREVIEW</span>
                 <div class="sim-cities">
-                  <button class="sim-city-btn active" data-city="blr">Bengaluru</button>
-                  <button class="sim-city-btn" data-city="del">Delhi NCR</button>
-                  <button class="sim-city-btn" data-city="bom">Mumbai</button>
-                  <button class="sim-city-btn" data-city="jai">Jaipur</button>
+                  <button class="sim-btn active" data-city="blr">Bengaluru</button>
+                  <button class="sim-btn" data-city="del">Delhi NCR</button>
+                  <button class="sim-btn" data-city="bom">Mumbai</button>
+                  <button class="sim-btn" data-city="jai">Jaipur</button>
                 </div>
               </div>
-              <div class="sim-grid" id="simGrid">
-                <div class="sim-stat">
-                  <div class="sim-stat-lbl">Transit Network</div>
-                  <div class="sim-stat-val" id="simTransit">Namma Metro + BMTC</div>
-                </div>
-                <div class="sim-stat">
-                  <div class="sim-stat-lbl">Official RTO Auto Meter</div>
-                  <div class="sim-stat-val" id="simFare">₹36 base + ₹18/km (1.5× night)</div>
-                </div>
-                <div class="sim-stat">
-                  <div class="sim-stat-lbl">Local Savings Equivalent</div>
-                  <div class="sim-stat-val" id="simFood">1 Benne Masala Dosa + Coffee</div>
-                </div>
+              <div class="sim-row">
+                <div class="sim-cell"><div class="sim-k">Network</div><div class="sim-v" id="sNet">Namma Metro + BMTC</div></div>
+                <div class="sim-cell"><div class="sim-k">Official Auto Meter</div><div class="sim-v" id="sFare">₹36 base + ₹18/km</div></div>
+                <div class="sim-cell"><div class="sim-k">Savings Equivalent</div><div class="sim-v" id="sFood">1 Benne Dosa + Coffee</div></div>
               </div>
             </div>
 
-            <div class="tags">
-              <span class="tag">React Native 0.88</span>
-              <span class="tag">Expo SDK 58</span>
-              <span class="tag">SQLite (5 Migrations)</span>
-              <span class="tag">OSRM &amp; OpenStreetMap</span>
-              <span class="tag">22 Jest Suites</span>
-              <span class="tag">Vultr • Nginx • Certbot</span>
+            <div class="chips">
+              <span class="chip">React Native</span><span class="chip">Expo 58</span><span class="chip">SQLite</span><span class="chip">OSRM / OSM</span><span class="chip">Jest</span><span class="chip">Vultr + Nginx</span>
             </div>
           </div>
-          <div class="proj-links">
-            <a class="proj-link" href="https://65.20.92.151.sslip.io" target="_blank" rel="noreferrer">Live App (Vultr HTTPS) ↗</a>
-            <a class="proj-link secondary" href="https://eimun.github.io/TravelJournal/" target="_blank" rel="noreferrer">GitHub Pages Demo ↗</a>
-            <a class="proj-link secondary" href="https://github.com/eimun/TravelJournal" target="_blank" rel="noreferrer">GitHub Source ↗</a>
+          <div class="links-row">
+            <a href="https://65.20.92.151.sslip.io" target="_blank" rel="noreferrer">Live App (Vultr) ↗</a>
+            <a href="https://eimun.github.io/TravelJournal/" target="_blank" rel="noreferrer">GitHub Pages ↗</a>
+            <a href="https://github.com/eimun/TravelJournal" target="_blank" rel="noreferrer">Source Code ↗</a>
           </div>
         </article>
 
         <!-- Trendora -->
-        <article class="proj-card tilt-card" data-category="fullstack">
+        <article class="proj-card">
           <div>
             <div class="proj-top">
-              <h3 class="proj-title">Trendora — Data Intelligence Platform</h3>
-              <span class="proj-badge">Full-Stack</span>
+              <div class="proj-name">Trendora</div>
+              <span class="proj-tag">&lt;100ms Cache</span>
             </div>
             <p class="proj-desc">
-              Real-time analytics web platform aggregating global internet trends to output structured business intelligence. Built with a Flask proxy &amp; PostgreSQL caching layer reducing API latency to &lt;100ms, plus JWT-authenticated user vaults.
+              Real-time internet trend intelligence platform powered by a Flask backend proxy, PostgreSQL historical caching layer, and JWT-authenticated user vaults.
             </p>
-            <div class="tags">
-              <span class="tag">React.js</span>
-              <span class="tag">Tailwind CSS</span>
-              <span class="tag">Python (Flask)</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">JWT</span>
+            <div class="chips">
+              <span class="chip">React.js</span><span class="chip">Tailwind</span><span class="chip">Flask</span><span class="chip">PostgreSQL</span>
             </div>
           </div>
-          <div class="proj-links">
-            <a class="proj-link" href="https://trendora-ojt.vercel.app/" target="_blank" rel="noreferrer">Live Demo (Vercel) ↗</a>
-            <a class="proj-link secondary" href="https://github.com/eimun" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <div class="links-row">
+            <a href="https://trendora-ojt.vercel.app/" target="_blank" rel="noreferrer">Live Demo ↗</a>
+            <a href="https://github.com/eimun" target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
         </article>
 
         <!-- SYNCLY -->
-        <article class="proj-card tilt-card" data-category="fullstack">
+        <article class="proj-card">
           <div>
             <div class="proj-top">
-              <h3 class="proj-title">SYNCLY — Workflow &amp; Task Engine</h3>
-              <span class="proj-badge">Architecture</span>
+              <div class="proj-name">SYNCLY</div>
+              <span class="proj-tag">Zero-Dep JS</span>
             </div>
             <p class="proj-desc">
-              Zero-dependency workflow management web app built in pure ES6+ JavaScript. Decouples UI from data using a custom Pub-Sub bus, stack-based JSON snapshot undo/redo, and debounced live search.
+              Task &amp; workflow engine built with pure ES6+ JavaScript using a custom Pub-Sub event bus, stack-based JSON snapshot undo/redo, and debounced search.
             </p>
-            <div class="tags">
-              <span class="tag">Vanilla JS (ES6+)</span>
-              <span class="tag">Pub-Sub Pattern</span>
-              <span class="tag">Undo/Redo Stack</span>
-              <span class="tag">LocalStorage</span>
+            <div class="chips">
+              <span class="chip">ES6+</span><span class="chip">Pub-Sub</span><span class="chip">Undo/Redo</span><span class="chip">LocalStorage</span>
             </div>
           </div>
-          <div class="proj-links">
-            <a class="proj-link" href="https://ambitiousaura.github.io/Ojt-Project/" target="_blank" rel="noreferrer">Live Demo ↗</a>
-            <a class="proj-link secondary" href="https://github.com/eimun" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <div class="links-row">
+            <a href="https://ambitiousaura.github.io/Ojt-Project/" target="_blank" rel="noreferrer">Live Demo ↗</a>
+            <a href="https://github.com/eimun" target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
         </article>
 
         <!-- GitLink -->
-        <article class="proj-card featured tilt-card" data-category="ai fullstack" style="background: var(--card);">
+        <article class="proj-card span-2">
           <div>
             <div class="proj-top">
-              <h3 class="proj-title">GitLink — Automated Developer Profile Evaluator</h3>
-              <span class="proj-badge">🏆 3rd Place Nationwide • ₹40,000 Prize</span>
+              <div class="proj-name">GitLink — Automated Developer Evaluator</div>
+              <span class="proj-tag">🏆 3rd Place @ Lyzr Agentathon</span>
             </div>
             <p class="proj-desc">
-              Co-developed at Lyzr Agentathon (April 2026). An AI-powered technical evaluation tool that aggregates, parses, and analyzes developer profiles and repositories to streamline recruitment and onboarding workflows.
+              Co-developed nationwide prize-winning (₹40,000) AI evaluation platform that aggregates and analyzes developer GitHub profiles to streamline technical recruitment.
             </p>
-            <div class="tags">
-              <span class="tag">AI Agents</span>
-              <span class="tag">GitHub API</span>
-              <span class="tag">Full-Stack Automation</span>
-            </div>
           </div>
-          <div class="proj-links">
-            <a class="proj-link" href="https://github.com/eimun" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+          <div class="links-row">
+            <a href="https://github.com/eimun" target="_blank" rel="noreferrer">GitHub Profile ↗</a>
           </div>
         </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="architecture" class="reveal">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">How I Build</div>
-          <h2>Engineering Principles</h2>
-        </div>
-      </div>
-      <div class="bento-grid">
-        <div class="bento-card">
-          <div class="bento-icon">⚡</div>
-          <div class="bento-title">Offline-First &amp; Thick Client</div>
-          <div class="bento-text">Execute core domain math and SQLite persistence locally on-device so users never stall in low-signal zones.</div>
-        </div>
-        <div class="bento-card">
-          <div class="bento-icon">🗄️</div>
-          <div class="bento-title">Sub-100ms Caching</div>
-          <div class="bento-text">Use PostgreSQL proxy caching, versioned SQLite migrations, and React memoization to cut latency and API costs.</div>
-        </div>
-        <div class="bento-card">
-          <div class="bento-icon">🧪</div>
-          <div class="bento-title">Test-Verified Domain Logic</div>
-          <div class="bento-text">Isolate pure business rules from UI layers and enforce &gt;80% automated Jest coverage gates before shipping.</div>
-        </div>
-        <div class="bento-card">
-          <div class="bento-icon">🌐</div>
-          <div class="bento-title">Production Cloud Ops</div>
-          <div class="bento-text">Ship end-to-end across Linux VPS (Vultr), Nginx SPA routing, Let&rsquo;s Encrypt SSL, Vercel, and Expo EAS APK builds.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills" class="reveal">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">Technical Stack</div>
-          <h2>Skills &amp; Tooling</h2>
-        </div>
-      </div>
-      <div class="skills-grid">
-        <div class="skill-box">
-          <h4>Languages</h4>
-          <div class="skill-pills">
-            <span class="skill-pill">JavaScript (ES6+)</span>
-            <span class="skill-pill">Python</span>
-            <span class="skill-pill">SQL</span>
-            <span class="skill-pill">HTML5</span>
-            <span class="skill-pill">CSS3</span>
-          </div>
-        </div>
-        <div class="skill-box">
-          <h4>Frontend &amp; Mobile</h4>
-          <div class="skill-pills">
-            <span class="skill-pill">React.js</span>
-            <span class="skill-pill">React Native</span>
-            <span class="skill-pill">Expo</span>
-            <span class="skill-pill">Tailwind CSS</span>
-            <span class="skill-pill">Context API</span>
-            <span class="skill-pill">Leaflet / OSM</span>
-          </div>
-        </div>
-        <div class="skill-box">
-          <h4>Backend &amp; Databases</h4>
-          <div class="skill-pills">
-            <span class="skill-pill">Node.js</span>
-            <span class="skill-pill">Express.js</span>
-            <span class="skill-pill">Flask</span>
-            <span class="skill-pill">PostgreSQL</span>
-            <span class="skill-pill">SQLite</span>
-            <span class="skill-pill">MongoDB</span>
-            <span class="skill-pill">REST APIs</span>
-          </div>
-        </div>
-        <div class="skill-box">
-          <h4>Cloud, Testing &amp; Tools</h4>
-          <div class="skill-pills">
-            <span class="skill-pill">Jest</span>
-            <span class="skill-pill">Nginx</span>
-            <span class="skill-pill">Vultr Linux VPS</span>
-            <span class="skill-pill">Certbot SSL</span>
-            <span class="skill-pill">Git &amp; GitHub</span>
-            <span class="skill-pill">Vercel</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="background" class="reveal">
-    <div class="container">
+    <!-- Editorial Index: Experience & Education -->
+    <section class="sec" id="background">
       <div class="two-col">
         <div>
-          <div class="sec-kicker">Achievements &amp; Leadership</div>
-          <h2 style="margin-bottom: 18px;">Milestones</h2>
-          <div class="timeline">
-            <div class="t-card">
-              <div class="t-top">
-                <span class="t-title">3rd Place Winner — Lyzr Agentathon</span>
-                <span class="t-meta">Apr 2026</span>
+          <div class="sec-head" style="margin-bottom: 12px;">
+            <h2 class="sec-title">Milestones &amp; <span class="serif-italic">Leadership</span></h2>
+          </div>
+          <div class="index-list">
+            <div class="index-row">
+              <div>
+                <div class="index-title">3rd Place — Lyzr Agentathon</div>
+                <div class="index-desc">Won ₹40,000 nationwide co-building GitLink</div>
               </div>
-              <p class="t-sub">Won ₹40,000 nationwide by co-developing GitLink, an automated developer profile analyzer.</p>
+              <span class="index-year mono">2026</span>
             </div>
-            <div class="t-card">
-              <div class="t-top">
-                <span class="t-title">Organizing Committee — Vibeathon</span>
-                <span class="t-meta">1,200+ Attendees</span>
+            <div class="index-row">
+              <div>
+                <div class="index-title">Organizing Committee — Vibeathon</div>
+                <div class="index-desc">Co-organized 36h Replit hackathon (1,200+ devs)</div>
               </div>
-              <p class="t-sub">Co-organized India&rsquo;s largest 36-hour Replit hackathon at Polaris School of Technology.</p>
+              <span class="index-year mono">Polaris</span>
             </div>
-            <div class="t-card">
-              <div class="t-top">
-                <span class="t-title">Build On Flare Workshop</span>
-                <span class="t-meta">Nov 2025</span>
+            <div class="index-row">
+              <div>
+                <div class="index-title">Build On Flare Workshop</div>
+                <div class="index-desc">Decentralized apps &amp; resilient web systems</div>
               </div>
-              <p class="t-sub">Hands-on technical training by Rise In &amp; Flare on decentralized apps and resilient web systems.</p>
+              <span class="index-year mono">2025</span>
             </div>
           </div>
         </div>
 
         <div>
-          <div class="sec-kicker">Academic Background</div>
-          <h2 style="margin-bottom: 18px;">Education</h2>
-          <div class="timeline">
-            <div class="t-card">
-              <div class="t-top">
-                <span class="t-title">B.Tech in Computer Science (CSE)</span>
-                <span class="t-meta">2025 – 2029</span>
+          <div class="sec-head" style="margin-bottom: 12px;">
+            <h2 class="sec-title">Academic <span class="serif-italic">Path</span></h2>
+          </div>
+          <div class="index-list">
+            <div class="index-row">
+              <div>
+                <div class="index-title">B.Tech CSE — Polaris School of Technology</div>
+                <div class="index-desc">Bengaluru &bull; 8.87 SGPA</div>
               </div>
-              <p class="t-sub">Polaris School of Technology, Bengaluru &bull; <strong>8.87 SGPA</strong></p>
+              <span class="index-year mono">2025–29</span>
             </div>
-            <div class="t-card">
-              <div class="t-top">
-                <span class="t-title">Intermediate (Class XII)</span>
-                <span class="t-meta">2023 – 2024</span>
+            <div class="index-row">
+              <div>
+                <div class="index-title">Class XII — Techno India Group Public School</div>
+                <div class="index-desc">Hooghly &bull; 89%</div>
               </div>
-              <p class="t-sub">Techno India Group Public School, Hooghly &bull; <strong>89%</strong></p>
+              <span class="index-year mono">2024</span>
             </div>
-            <div class="t-card">
-              <div class="t-top">
-                <span class="t-title">Matriculation (Class X)</span>
-                <span class="t-meta">2021 – 2022</span>
+            <div class="index-row">
+              <div>
+                <div class="index-title">Class X — Dunlop English Medium School</div>
+                <div class="index-desc">Hooghly &bull; 97%</div>
               </div>
-              <p class="t-sub">Dunlop English Medium School, Hooghly &bull; <strong>97%</strong></p>
+              <span class="index-year mono">2022</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="profiles-grid">
-        <a class="profile-card" href="https://github.com/eimun" target="_blank" rel="noreferrer">
-          <div><div class="profile-name">GitHub</div><div class="profile-handle mono">@eimun</div></div>
-          <span>↗</span>
+      <!-- Coding Profiles -->
+      <div class="profiles" id="links">
+        <a class="prof-link" href="https://github.com/eimun" target="_blank" rel="noreferrer">
+          <div><div style="font-weight:700;">GitHub</div><div class="mono" style="font-size:12px;color:var(--muted);">@eimun</div></div><span>↗</span>
         </a>
-        <a class="profile-card" href="https://leetcode.com/u/Eimun/" target="_blank" rel="noreferrer">
-          <div><div class="profile-name">LeetCode</div><div class="profile-handle mono">u/Eimun</div></div>
-          <span>↗</span>
+        <a class="prof-link" href="https://leetcode.com/u/Eimun/" target="_blank" rel="noreferrer">
+          <div><div style="font-weight:700;">LeetCode</div><div class="mono" style="font-size:12px;color:var(--muted);">u/Eimun</div></div><span>↗</span>
         </a>
-        <a class="profile-card" href="https://www.codechef.com/users/eimun_07" target="_blank" rel="noreferrer">
-          <div><div class="profile-name">CodeChef</div><div class="profile-handle mono">@eimun_07</div></div>
-          <span>↗</span>
+        <a class="prof-link" href="https://www.codechef.com/users/eimun_07" target="_blank" rel="noreferrer">
+          <div><div style="font-weight:700;">CodeChef</div><div class="mono" style="font-size:12px;color:var(--muted);">@eimun_07</div></div><span>↗</span>
         </a>
-        <a class="profile-card" href="https://www.linkedin.com/in/eimun-purti" target="_blank" rel="noreferrer">
-          <div><div class="profile-name">LinkedIn</div><div class="profile-handle mono">in/eimun-purti</div></div>
-          <span>↗</span>
+        <a class="prof-link" href="https://www.linkedin.com/in/eimun-purti" target="_blank" rel="noreferrer">
+          <div><div style="font-weight:700;">LinkedIn</div><div class="mono" style="font-size:12px;color:var(--muted);">eimun-purti</div></div><span>↗</span>
         </a>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section id="contact" class="reveal" style="border-bottom: none;">
-    <div class="container">
-      <div class="contact-box">
-        <div>
-          <div class="sec-kicker">Get In Touch</div>
-          <h2 style="margin-bottom: 6px;">Let&rsquo;s build something impactful.</h2>
-          <p class="t-sub">Based in Bengaluru, India &bull; +91-9163294205 &bull; eimunakitpurti.2004@gmail.com</p>
-        </div>
-        <div class="cta-row">
-          <a class="btn primary" href="mailto:eimunakitpurti.2004@gmail.com">Send Email ↗</a>
-          <a class="btn" href="https://www.linkedin.com/in/eimun-purti" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- Rauno-style Floating Bottom Dock -->
+  <div class="dock-wrap">
+    <nav class="dock" aria-label="Quick Dock">
+      <a class="dock-item" href="#"><span>🏠</span><span class="lbl">Home</span></a>
+      <a class="dock-item" href="#projects"><span>⚡</span><span class="lbl">Work</span></a>
+      <a class="dock-item" href="#background"><span>📜</span><span class="lbl">About</span></a>
+      <div class="dock-sep"></div>
+      <button class="dock-item" id="openCmdBtn"><span>⌘K</span><span class="lbl">Palette</span></button>
+      <button class="dock-item" id="soundToggle" title="Toggle subtle UI click sounds"><span>🔇</span><span class="lbl">Sound</span></button>
+      <button class="dock-item" id="themeToggle"><span>☀️</span><span class="lbl">Theme</span></button>
+    </nav>
+  </div>
 
-  <footer>
-    <div class="container">
-      Designed &amp; engineered by <strong>Eimun Akit Purti</strong> &bull; Press <span class="kbd">⌘K</span> for quick navigation
-    </div>
-  </footer>
-
-  <!-- Command Palette Modal -->
+  <!-- Command Palette -->
   <div class="cmd-backdrop" id="cmdBackdrop">
-    <div class="cmd-modal">
-      <input class="cmd-input" id="cmdSearch" type="text" placeholder="Type a command or destination (e.g. TravelBuddy, LeetCode, Theme)..." />
+    <div class="cmd-box">
+      <input class="cmd-in" id="cmdIn" placeholder="Jump to project, profile, or toggle theme..." />
       <div class="cmd-list" id="cmdList"></div>
     </div>
   </div>
 
-  <div class="toast" id="toast">Copied to clipboard!</div>
+  <div class="toast" id="toast">Copied!</div>
 
   <script>
-    // 1. Scroll progress + cursor spotlight
-    const progressEl = document.getElementById('scrollProgress');
-    const spotlight = document.getElementById('spotlight');
+    // Subtle Web Audio UI click (inspired by rauno.me)
+    let soundOn = false;
+    const audioCtx = typeof AudioContext !== 'undefined' ? new AudioContext() : null;
+    function playTick(freq = 620) {
+      if (!soundOn || !audioCtx) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.045);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.05);
+    }
+
+    const soundBtn = document.getElementById('soundToggle');
+    soundBtn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      soundBtn.innerHTML = soundOn ? '<span>🔊</span><span class="lbl">Sound</span>' : '<span>🔇</span><span class="lbl">Sound</span>';
+      if (soundOn) playTick(880);
+    });
+
+    // Scroll Progress & Spotlight
+    const bar = document.getElementById('scrollBar');
+    const spot = document.getElementById('spotlight');
     window.addEventListener('scroll', () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      progressEl.style.width = h > 0 ? `${(window.scrollY / h) * 100}%` : '0%';
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : '0%';
     });
     window.addEventListener('mousemove', (e) => {
-      spotlight.style.setProperty('--mx', `${e.clientX}px`);
-      spotlight.style.setProperty('--my', `${e.clientY}px`);
+      spot.style.setProperty('--mx', `${e.clientX}px`);
+      spot.style.setProperty('--my', `${e.clientY}px`);
     });
 
-    // 2. Typewriter hero tagline
-    const phrases = [
-      'I build offline-first apps',
-      'I engineer sub-100ms backends',
-      'I ship tested full-stack systems',
-      'I solve urban transit friction'
-    ];
-    let pIdx = 0, cIdx = 0, deleting = false;
-    const typeEl = document.getElementById('typeTarget');
-    function tickType() {
-      const word = phrases[pIdx];
-      typeEl.textContent = deleting ? word.slice(0, --cIdx) : word.slice(0, ++cIdx);
-      let delay = deleting ? 36 : 65;
-      if (!deleting && cIdx === word.length) {
-        delay = 1700;
-        deleting = true;
-      } else if (deleting && cIdx === 0) {
-        deleting = false;
-        pIdx = (pIdx + 1) % phrases.length;
-        delay = 300;
-      }
-      setTimeout(tickType, delay);
+    // Live Bengaluru IST Clock
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('istClock').textContent = now.toLocaleTimeString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
     }
-    setTimeout(tickType, 1600);
+    updateClock();
+    setInterval(updateClock, 1000);
 
-    // 3. Interactive Terminal
-    const termOutput = document.getElementById('termOutput');
-    const termInput = document.getElementById('termInput');
-    const cmdResponses = {
-      whoami: 'Eimun Akit Purti — B.Tech CSE @ Polaris School of Technology (8.87 SGPA).\nLocation: Bengaluru, India | Open to SWE & Full-Stack Internships.',
-      projects: '1. TravelBuddy (12 cities, offline-first, Vultr HTTPS)\n2. Trendora (<100ms PostgreSQL analytics proxy)\n3. SYNCLY (Zero-dep JS Pub-Sub + Undo/Redo)\n4. GitLink (3rd Place @ Lyzr Agentathon)',
-      stack: 'Frontend: React.js, React Native, Expo, Tailwind\nBackend: Node.js, Express, Flask, PostgreSQL, SQLite\nCloud & QA: Vultr VPS, Nginx, Certbot SSL, Jest (160+ tests)',
+    // Interactive Node Constellation Canvas
+    const canvas = document.getElementById('constellation');
+    const ctx = canvas.getContext('2d');
+    let nodes = [];
+    const mouse = { x: -999, y: -999 };
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      nodes = Array.from({ length: 24 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.55
+      }));
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    canvas.addEventListener('mousemove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+    });
+    canvas.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
+    function animateCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const dotCol = isLight ? 'rgba(16, 185, 129, 0.8)' : 'rgba(52, 211, 153, 0.8)';
+      nodes.forEach((n, i) => {
+        const dx = n.x - mouse.x, dy = n.y - mouse.y;
+        const distM = Math.hypot(dx, dy);
+        if (distM < 85 && distM > 0) {
+          n.x += (dx / distM) * 1.4;
+          n.y += (dy / distM) * 1.4;
+        }
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+        if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+        ctx.fillStyle = dotCol;
+        ctx.beginPath(); ctx.arc(n.x, n.y, 2, 0, Math.PI * 2); ctx.fill();
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const d = Math.hypot(n.x - m.x, n.y - m.y);
+          if (d < 85) {
+            ctx.strokeStyle = `rgba(52, 211, 153, ${(1 - d / 85) * 0.35})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y); ctx.stroke();
+          }
+        }
+      });
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+
+    // Interactive Terminal
+    const termOut = document.getElementById('termOut');
+    const termIn = document.getElementById('termIn');
+    const cmds = {
+      whoami: 'Eimun Akit Purti — B.Tech CSE @ Polaris School of Technology (8.87 SGPA).\nBengaluru, India | Offline-first mobile & full-stack engineer.',
+      projects: '1. TravelBuddy (12 cities, offline SQLite, Vultr HTTPS)\n2. Trendora (<100ms PostgreSQL caching proxy)\n3. SYNCLY (Zero-dep ES6+ Pub-Sub + Undo/Redo)\n4. GitLink (3rd Place @ Lyzr Agentathon)',
+      stack: 'React.js, React Native, Expo, Node.js, Flask, PostgreSQL, SQLite, Jest, Nginx, Vultr',
       awards: '🏆 3rd Place Nationwide — Lyzr Agentathon 2026 (₹40,000)\n⚡ Organizing Committee — Vibeathon (1,200+ attendees)',
-      help: 'Available commands: whoami, projects, stack, awards, clear'
+      help: 'Commands: whoami | projects | stack | awards | clear'
     };
-
-    function runTerm(cmd) {
-      const clean = cmd.trim().toLowerCase();
-      if (!clean) return;
-      if (clean === 'clear') { termOutput.textContent = ''; return; }
-      const reply = cmdResponses[clean] || `Command not found: '${clean}'. Try 'help', 'whoami', 'projects', or 'awards'.`;
-      termOutput.textContent += (termOutput.textContent ? '\n\n' : '') + `$ ${clean}\n${reply}`;
-      termOutput.scrollTop = termOutput.scrollHeight;
+    function runCmd(c) {
+      const k = c.trim().toLowerCase();
+      if (!k) return;
+      playTick(700);
+      if (k === 'clear') { termOut.textContent = ''; return; }
+      const out = cmds[k] || `Unknown command '${k}'. Try: help`;
+      termOut.textContent += (termOut.textContent ? '\n\n' : '') + `$ ${k}\n${out}`;
+      termOut.scrollTop = termOut.scrollHeight;
     }
-    runTerm('whoami');
-    document.querySelectorAll('.t-chip').forEach(ch => ch.addEventListener('click', () => runTerm(ch.dataset.cmd)));
+    runCmd('whoami');
+    document.querySelectorAll('.t-chip').forEach(b => b.addEventListener('click', () => runCmd(b.dataset.cmd)));
     document.getElementById('termForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      runTerm(termInput.value);
-      termInput.value = '';
+      e.preventDefault(); runCmd(termIn.value); termIn.value = '';
     });
 
-    // 4. TravelBuddy Live Simulator
-    const cityData = {
-      blr: { transit: 'Namma Metro + BMTC', fare: '₹36 base + ₹18/km (1.5× night)', food: '1 Benne Masala Dosa + Coffee' },
-      del: { transit: 'Delhi Metro (DMRC) + DTC', fare: '₹30 base + ₹11/km (1.25× night)', food: '2 Chole Bhature Plates' },
-      bom: { transit: 'Mumbai Local + BEST + Metro', fare: '₹27 base + ₹18.22/km (1.25× night)', food: '4 Vada Pavs + Cutting Chai' },
-      jai: { transit: 'Jaipur Metro + JCTSL', fare: 'Official Regional Auto Slabs', food: '2 Pyaaz Kachoris + Lassi' }
+    // TravelBuddy Simulator
+    const simData = {
+      blr: { n: 'Namma Metro + BMTC', f: '₹36 base + ₹18/km', fd: '1 Benne Dosa + Coffee' },
+      del: { n: 'Delhi Metro + DTC', f: '₹30 base + ₹11/km', fd: '2 Chole Bhature' },
+      bom: { n: 'Mumbai Local + BEST', f: '₹27 base + ₹18.22/km', fd: '4 Vada Pav + Chai' },
+      jai: { n: 'Jaipur Metro + JCTSL', f: 'Official Regional Slab', fd: '2 Pyaaz Kachoris' }
     };
-    document.querySelectorAll('.sim-city-btn').forEach(btn => {
+    document.querySelectorAll('.sim-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.sim-city-btn').forEach(b => b.classList.remove('active'));
+        playTick(780);
+        document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const d = cityData[btn.dataset.city];
-        document.getElementById('simTransit').textContent = d.transit;
-        document.getElementById('simFare').textContent = d.fare;
-        document.getElementById('simFood').textContent = d.food;
+        const d = simData[btn.dataset.city];
+        document.getElementById('sNet').textContent = d.n;
+        document.getElementById('sFare').textContent = d.f;
+        document.getElementById('sFood').textContent = d.fd;
       });
     });
 
-    // 5. Subtle 3D tilt on project cards
-    document.querySelectorAll('.tilt-card').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width - 0.5) * 4;
-        const y = ((e.clientY - rect.top) / rect.height - 0.5) * -4;
-        card.style.transform = `rotateX(${y}deg) rotateY(${x}deg) translateY(-2px)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-      });
-    });
-
-    // 6. Theme toggle + Email copy
+    // Theme + Toast
     const themeBtn = document.getElementById('themeToggle');
-    const html = document.documentElement;
     function toggleTheme() {
-      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      themeBtn.textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
+      playTick(540);
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      themeBtn.innerHTML = next === 'dark' ? '<span>☀️</span><span class="lbl">Theme</span>' : '<span>🌙</span><span class="lbl">Theme</span>';
     }
     themeBtn.addEventListener('click', toggleTheme);
 
     const toast = document.getElementById('toast');
     function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2200);
+      toast.textContent = msg; toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
     }
     document.getElementById('copyEmailBtn').addEventListener('click', async () => {
+      playTick(840);
       try { await navigator.clipboard.writeText('eimunakitpurti.2004@gmail.com'); showToast('Email copied!'); } catch {}
     });
 
-    // 7. Project filters
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const projCards = document.querySelectorAll('.proj-card');
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        projCards.forEach(card => {
-          card.style.display = (filter === 'all' || (card.dataset.category || '').includes(filter)) ? 'flex' : 'none';
-        });
-      });
-    });
-
-    // 8. Command Palette (Cmd+K / Ctrl+K)
-    const cmdActions = [
-      { label: '🚀 Open TravelBuddy (Vultr Live)', hint: 'External', run: () => window.open('https://65.20.92.151.sslip.io', '_blank') },
-      { label: '📊 Open Trendora Live Demo', hint: 'External', run: () => window.open('https://trendora-ojt.vercel.app/', '_blank') },
-      { label: '⚡ Open SYNCLY Live Demo', hint: 'External', run: () => window.open('https://ambitiousaura.github.io/Ojt-Project/', '_blank') },
-      { label: '💻 GitHub Profile (@eimun)', hint: 'External', run: () => window.open('https://github.com/eimun', '_blank') },
-      { label: '🧩 LeetCode Profile', hint: 'External', run: () => window.open('https://leetcode.com/u/Eimun/', '_blank') },
-      { label: '🍴 CodeChef Profile', hint: 'External', run: () => window.open('https://www.codechef.com/users/eimun_07', '_blank') },
-      { label: '🔗 LinkedIn Profile', hint: 'External', run: () => window.open('https://www.linkedin.com/in/eimun-purti', '_blank') },
-      { label: '📋 Copy Email Address', hint: 'Action', run: () => { navigator.clipboard.writeText('eimunakitpurti.2004@gmail.com'); showToast('Email copied!'); } },
-      { label: '🎨 Toggle Light / Dark Theme', hint: 'Action', run: toggleTheme }
+    // Command Palette
+    const actions = [
+      { label: '🚀 Open TravelBuddy (Vultr Live)', run: () => window.open('https://65.20.92.151.sslip.io', '_blank') },
+      { label: '📊 Open Trendora Live Demo', run: () => window.open('https://trendora-ojt.vercel.app/', '_blank') },
+      { label: '⚡ Open SYNCLY Live Demo', run: () => window.open('https://ambitiousaura.github.io/Ojt-Project/', '_blank') },
+      { label: '💻 GitHub (@eimun)', run: () => window.open('https://github.com/eimun', '_blank') },
+      { label: '🧩 LeetCode (u/Eimun)', run: () => window.open('https://leetcode.com/u/Eimun/', '_blank') },
+      { label: '🍴 CodeChef (@eimun_07)', run: () => window.open('https://www.codechef.com/users/eimun_07', '_blank') },
+      { label: '🔗 LinkedIn (eimun-purti)', run: () => window.open('https://www.linkedin.com/in/eimun-purti', '_blank') },
+      { label: '📋 Copy Email', run: () => { navigator.clipboard.writeText('eimunakitpurti.2004@gmail.com'); showToast('Email copied!'); } },
+      { label: '🎨 Switch Light / Dark Mode', run: toggleTheme }
     ];
-    const backdrop = document.getElementById('cmdBackdrop');
-    const cmdSearch = document.getElementById('cmdSearch');
+    const cmdBack = document.getElementById('cmdBackdrop');
+    const cmdIn = document.getElementById('cmdIn');
     const cmdList = document.getElementById('cmdList');
-    function renderCmds(q = '') {
+    function renderCmd(q = '') {
       cmdList.innerHTML = '';
-      cmdActions.filter(a => a.label.toLowerCase().includes(q.toLowerCase())).forEach(a => {
+      actions.filter(a => a.label.toLowerCase().includes(q.toLowerCase())).forEach(a => {
         const div = document.createElement('div');
-        div.className = 'cmd-item';
-        div.innerHTML = `<span>${a.label}</span><span class="cmd-hint">${a.hint}</span>`;
-        div.addEventListener('click', () => { a.run(); backdrop.classList.remove('open'); });
+        div.className = 'cmd-row';
+        div.textContent = a.label;
+        div.addEventListener('click', () => { playTick(720); a.run(); cmdBack.classList.remove('open'); });
         cmdList.appendChild(div);
       });
     }
-    function openCmd() { backdrop.classList.add('open'); renderCmds(''); cmdSearch.value = ''; cmdSearch.focus(); }
+    function openCmd() { playTick(600); cmdBack.classList.add('open'); renderCmd(''); cmdIn.value = ''; cmdIn.focus(); }
     document.getElementById('openCmdBtn').addEventListener('click', openCmd);
-    cmdSearch.addEventListener('input', () => renderCmds(cmdSearch.value));
-    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.classList.remove('open'); });
+    cmdIn.addEventListener('input', () => renderCmd(cmdIn.value));
+    cmdBack.addEventListener('click', (e) => { if (e.target === cmdBack) cmdBack.classList.remove('open'); });
     window.addEventListener('keydown', (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
-      if (e.key === 'Escape') backdrop.classList.remove('open');
+      if (e.key === 'Escape') cmdBack.classList.remove('open');
     });
-
-    // 9. Scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
