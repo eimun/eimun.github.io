@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eimun Akit Purti — Full-Stack & Mobile Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #121821;
+      --surface-hover: #18202c;
+      --border: #222d3d;
+      --text: #eef2f7;
+      --muted: #9aa7b8;
+      --accent: #26b847;
+      --accent-soft: rgba(38, 184, 71, 0.12);
+      --blue: #3b82f6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 15, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+    .logo { font-weight: 800; font-size: 18px; letter-spacing: -0.3px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: #6ee787;
+      border: 1px solid rgba(38, 184, 71, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(36px, 5vw, 54px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -1px;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: all 0.18s ease;
+    }
+    .btn:hover { background: var(--surface-hover); transform: translateY(-1px); }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #06140a;
+    }
+    .btn.primary:hover { background: #2fd154; }
+
+    /* Sections */
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    .sec-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h2 { font-size: 28px; font-weight: 800; margin-bottom: 28px; letter-spacing: -0.4px; }
+
+    /* Projects Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: #36475f; }
+    .card-top h3 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .card-top p { font-size: 14.5px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+    .card-links { display: flex; gap: 14px; font-size: 13.5px; font-weight: 600; color: #6ee787; }
+    .card-links a:hover { text-decoration: underline; }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .skill-box h4 { font-size: 14px; color: var(--accent); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.8px; }
+    .skill-box p { font-size: 14px; color: var(--muted); }
+
+    /* Achievements */
+    .timeline { display: flex; flex-direction: column; gap: 16px; }
+    .ach-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .ach-title { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+    .ach-desc { font-size: 14px; color: var(--muted); }
+
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="logo">Eimun<span>.dev</span></div>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badge">🏆 3rd Place Winner • Lyzr Agentathon 2026</div>
+      <h1>Hi, I’m Eimun Akit Purti.<br/>I build fast, offline-first web &amp; mobile apps.</h1>
+      <p>
+        B.Tech CSE student at Polaris School of Technology, Bengaluru (8.87 SGPA). Full-Stack &amp; Mobile Developer specializing in React.js, React Native, Node.js, Python, SQLite/PostgreSQL, and cloud deployments.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/eimun-purti" target="_blank">LinkedIn</a>
+        <a class="btn" href="https://github.com/eimun" target="_blank">GitHub</a>
+        <a class="btn" href="https://leetcode.com/u/Eimun/" target="_blank">LeetCode</a>
+        <a class="btn" href="https://www.codechef.com/users/eimun_07" target="_blank">CodeChef</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="projects">
+    <div class="container">
+      <div class="sec-kicker">Featured Work</div>
+      <h2>Projects</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-top">
+            <h3>TravelBuddy (TravelJournal)</h3>
+            <p>Offline-first multi-modal urban transit router, official RTO fare protection shield &amp; living heritage companion across 12 Indian cities. Backed by 22 Jest suites (160+ tests) &amp; deployed on Vultr with Nginx + HTTPS.</p>
+            <div class="tags">
+              <span class="tag">React Native</span><span class="tag">Expo 58</span><span class="tag">SQLite</span><span class="tag">OSRM / OSM</span><span class="tag">Vultr + Nginx</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://65.20.92.151.sslip.io" target="_blank">Live App (Vultr) ↗</a>
+            <a href="https://github.com/eimun/TravelJournal" target="_blank">GitHub Repo ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Trendora – Data Intelligence Platform</h3>
+            <p>Full-stack real-time analytics platform aggregating global internet trends with a Flask backend proxy and PostgreSQL caching layer optimizing API responses to &lt;100ms.</p>
+            <div class="tags">
+              <span class="tag">React.js</span><span class="tag">Tailwind CSS</span><span class="tag">Python (Flask)</span><span class="tag">PostgreSQL</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://trendora-ojt.vercel.app/" target="_blank">Live Demo ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>SYNCLY – Task &amp; Workflow Manager</h3>
+            <p>Zero-dependency productivity app architected with a Pub-Sub pattern, stack-based undo/redo JSON snapshots, and custom debounced real-time search.</p>
+            <div class="tags">
+              <span class="tag">Vanilla JS (ES6+)</span><span class="tag">Pub-Sub</span><span class="tag">HTML5 / CSS3</span><span class="tag">LocalStorage</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://ambitiousaura.github.io/Ojt-Project/" target="_blank">Live Demo ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>GitLink – Developer Profile Evaluator</h3>
+            <p>Co-developed at Lyzr Agentathon 2026 (3rd Place Nationwide, ₹40,000 prize). Aggregates and evaluates developer profiles to streamline technical recruitment.</p>
+            <div class="tags">
+              <span class="tag">AI Agents</span><span class="tag">Full-Stack</span><span class="tag">Automation</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/eimun" target="_blank">GitHub Profile ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="sec-kicker">Tech Stack</div>
+      <h2>Skills &amp; Tools</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h4>Languages</h4>
+          <p>JavaScript (ES6+), Python, SQL, HTML5, CSS3</p>
+        </div>
+        <div class="skill-box">
+          <h4>Frontend &amp; Mobile</h4>
+          <p>React.js, React Native, Expo, Tailwind CSS, Bootstrap, Leaflet / OSM</p>
+        </div>
+        <div class="skill-box">
+          <h4>Backend &amp; Databases</h4>
+          <p>Node.js, Express.js, Flask, PostgreSQL, SQLite, MongoDB, REST APIs</p>
+        </div>
+        <div class="skill-box">
+          <h4>Cloud &amp; Testing</h4>
+          <p>Jest, Nginx, Linux VPS (Vultr), Certbot SSL, Git, GitHub, Vercel</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="container">
+      <div class="sec-kicker">Highlights</div>
+      <h2>Achievements &amp; Leadership</h2>
+      <div class="timeline">
+        <div class="ach-item">
+          <div class="ach-title">3rd Place Winner — Lyzr Agentathon (April 2026)</div>
+          <div class="ach-desc">Secured 3rd position nationwide, winning an INR 40,000 prize for co-developing GitLink.</div>
+        </div>
+        <div class="ach-item">
+          <div class="ach-title">Organizing Committee Member — Vibeathon</div>
+          <div class="ach-desc">Co-organized India’s largest Replit hackathon at Polaris School of Technology (36 hours, 1,200+ attendees).</div>
+        </div>
+        <div class="ach-item">
+          <div class="ach-title">Build On Flare Workshop (November 2025)</div>
+          <div class="ach-desc">Completed hands-on technical training by Rise In &amp; Flare on decentralized apps and web architecture.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="container">
+      <p><strong>Eimun Akit Purti</strong> &bull; Bengaluru, India</p>
+      <p style="margin-top: 6px;">
+        <a href="mailto:eimunakitpurti.2004@gmail.com">eimunakitpurti.2004@gmail.com</a> &bull; +91-9163294205
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
