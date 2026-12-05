@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eimun Akit Purti — Full-Stack &amp; Mobile Engineer</title>
-  <meta name="description" content="Portfolio of Eimun Akit Purti — Full-Stack & Mobile Developer building offline-first mobile apps, low-latency backends, and scalable web architectures." />
+  <meta name="description" content="Interactive portfolio of Eimun Akit Purti — Full-Stack & Mobile Developer building offline-first mobile apps, low-latency backends, and scalable web architectures." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -32,7 +32,7 @@
     [data-theme="light"] {
       --bg: #f8fafc;
       --bg-elevated: #ffffff;
-      --card: rgba(255, 255, 255, 0.9);
+      --card: rgba(255, 255, 255, 0.92);
       --card-solid: #ffffff;
       --card-hover: #f1f5f9;
       --border: rgba(15, 23, 42, 0.09);
@@ -63,19 +63,36 @@
     a { color: inherit; text-decoration: none; }
     .mono { font-family: 'JetBrains Mono', monospace; }
 
-    /* Subtle Ambient Grid + Glow */
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--blue));
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* Interactive Cursor Spotlight + Grid */
     .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--border) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 18%, #000 40%, transparent 100%);
+    }
+    .spotlight {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background-image:
-        radial-gradient(circle at 18% 12%, var(--accent-glow), transparent 36%),
-        radial-gradient(circle at 85% 24%, rgba(56, 189, 248, 0.08), transparent 34%),
-        linear-gradient(to right, var(--border) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
-      mask-image: radial-gradient(ellipse 85% 75% at 50% 18%, #000 40%, transparent 100%);
+      background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 20%), rgba(34, 197, 94, 0.11), transparent 45%);
     }
 
     .container {
@@ -118,21 +135,18 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 14px;
     }
     .nav-links {
       display: flex;
-      gap: 22px;
+      gap: 20px;
       font-size: 13.5px;
       font-weight: 600;
       color: var(--muted);
+      margin-right: 6px;
     }
-    .nav-links a {
-      transition: color 0.15s;
-      position: relative;
-    }
-    .nav-links a:hover, .nav-links a.active { color: var(--text); }
-    .theme-btn {
+    .nav-links a:hover { color: var(--text); }
+    .cmd-trigger, .theme-btn {
       background: var(--card-solid);
       border: 1px solid var(--border-strong);
       color: var(--text);
@@ -142,18 +156,27 @@
       font-size: 12.5px;
       font-weight: 600;
       font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: all 0.15s;
     }
-    .theme-btn:hover { border-color: var(--accent); }
+    .cmd-trigger:hover, .theme-btn:hover { border-color: var(--accent); }
+    .kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--muted);
+    }
 
     /* Hero */
-    .hero {
-      padding: 76px 0 56px;
-    }
+    .hero { padding: 68px 0 56px; }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 40px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 36px;
       align-items: center;
     }
     .status-pill {
@@ -181,29 +204,36 @@
       50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
     }
     h1 {
-      font-size: clamp(34px, 4.4vw, 50px);
+      font-size: clamp(32px, 4.1vw, 48px);
       font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -1.2px;
-      margin-bottom: 16px;
+      line-height: 1.12;
+      letter-spacing: -1.1px;
+      margin-bottom: 14px;
     }
     .grad-text {
       background: linear-gradient(120deg, var(--accent-bright), var(--blue));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+    .type-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.9em;
+      background: var(--accent-bright);
+      margin-left: 3px;
+      vertical-align: -2px;
+      animation: blink 0.9s infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
     .hero-sub {
-      font-size: 16.5px;
+      font-size: 16px;
       color: var(--muted);
-      max-width: 560px;
-      margin-bottom: 26px;
+      max-width: 540px;
+      margin-bottom: 24px;
       line-height: 1.65;
     }
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -232,14 +262,16 @@
     }
     .btn.primary:hover { background: var(--accent-bright); }
 
-    /* Terminal Card in Hero */
+    /* Interactive Terminal */
     .terminal-card {
       background: var(--code-bg);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       border-radius: 16px;
       box-shadow: var(--shadow);
       overflow: hidden;
       color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
     }
     .term-bar {
       display: flex;
@@ -256,16 +288,52 @@
     .dot.r { background: #ef4444; }
     .dot.y { background: #f59e0b; }
     .dot.g { background: #22c55e; }
-    .term-body {
-      padding: 18px 20px;
-      font-size: 12.8px;
-      line-height: 1.7;
-      overflow-x: auto;
+    .term-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.02);
     }
-    .k { color: #38bdf8; }
-    .s { color: #4ade80; }
-    .n { color: #fbbf24; }
-    .c { color: #64748b; }
+    .t-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      color: #4ade80;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .t-chip:hover { background: #22c55e; color: #041208; }
+    .term-output {
+      padding: 14px 18px;
+      font-size: 12.4px;
+      line-height: 1.6;
+      height: 205px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .term-prompt { color: #4ade80; font-size: 12.5px; font-weight: 700; }
+    .term-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+    }
 
     /* Metrics Bar */
     .metrics-bar {
@@ -280,25 +348,15 @@
       border-radius: 14px;
       padding: 18px 20px;
       backdrop-filter: blur(8px);
+      transition: border-color 0.2s;
     }
-    .metric-val {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      color: var(--text);
-    }
+    .metric:hover { border-color: var(--accent); }
+    .metric-val { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
     .metric-val span { color: var(--accent-bright); }
-    .metric-lbl {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .metric-lbl { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 
     /* Sections */
-    section {
-      padding: 64px 0;
-      border-top: 1px solid var(--border);
-    }
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
     .sec-head {
       display: flex;
       justify-content: space-between;
@@ -315,18 +373,9 @@
       color: var(--accent-bright);
       margin-bottom: 6px;
     }
-    h2 {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-    }
+    h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
 
-    /* Filter Tabs */
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-btn {
       padding: 7px 14px;
       border-radius: 999px;
@@ -345,11 +394,12 @@
       border-color: rgba(34, 197, 94, 0.4);
     }
 
-    /* Projects Grid */
+    /* Projects Grid with 3D tilt support */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 20px;
+      perspective: 1000px;
     }
     .proj-card {
       background: var(--card);
@@ -361,16 +411,16 @@
       justify-content: space-between;
       gap: 18px;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transform-style: preserve-3d;
     }
     .proj-card:hover {
-      transform: translateY(-3px);
       border-color: var(--border-strong);
       box-shadow: var(--shadow);
     }
     .proj-card.featured {
       grid-column: span 2;
       background: linear-gradient(135deg, var(--card) 0%, var(--accent-glow) 100%);
-      border-color: rgba(34, 197, 94, 0.28);
+      border-color: rgba(34, 197, 94, 0.3);
     }
     .proj-top {
       display: flex;
@@ -391,41 +441,59 @@
       border: 1px solid rgba(34, 197, 94, 0.25);
       white-space: nowrap;
     }
-    .proj-title {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
+    .proj-title { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; }
+    .proj-desc { font-size: 14.5px; color: var(--muted); line-height: 1.6; }
+
+    /* Interactive TravelBuddy Mini-Simulator inside Flagship Card */
+    .sim-box {
+      margin-top: 16px;
+      background: var(--code-bg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 16px 18px;
+      color: #e2e8f0;
     }
-    .proj-desc {
-      font-size: 14.5px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-    .proj-bullets {
-      list-style: none;
-      margin-top: 12px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px 16px;
-    }
-    .proj-bullets li {
-      font-size: 13.5px;
-      color: var(--muted);
-      padding-left: 16px;
-      position: relative;
-    }
-    .proj-bullets li::before {
-      content: "▸";
-      position: absolute;
-      left: 0;
-      color: var(--accent-bright);
-    }
-    .tags {
+    .sim-header {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
+    .sim-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: #4ade80; }
+    .sim-cities { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sim-city-btn {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sim-city-btn.active {
+      background: #22c55e;
+      color: #041208;
+      border-color: #22c55e;
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .sim-stat {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .sim-stat-lbl { font-size: 11px; color: #94a3b8; }
+    .sim-stat-val { font-size: 14px; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
     .tag {
       font-size: 12px;
       font-weight: 500;
@@ -442,81 +510,39 @@
       padding-top: 12px;
       border-top: 1px solid var(--border);
     }
-    .proj-link {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--accent-bright);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .proj-link { font-size: 13.5px; font-weight: 700; color: var(--accent-bright); }
     .proj-link:hover { text-decoration: underline; }
     .proj-link.secondary { color: var(--blue); }
 
-    /* Engineering Bento */
-    .bento-grid {
+    /* Engineering Bento & Skills */
+    .bento-grid, .skills-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
     }
-    .bento-card {
+    .bento-card, .skill-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
-    .bento-icon { font-size: 22px; }
-    .bento-title { font-size: 15.5px; font-weight: 700; }
+    .bento-icon { font-size: 22px; margin-bottom: 6px; }
+    .bento-title { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
     .bento-text { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
-
-    /* Skills */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-    .skill-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-    .skill-box h4 {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--accent-bright);
-      margin-bottom: 12px;
-    }
-    .skill-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
+    .skill-box h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent-bright); margin-bottom: 12px; }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 7px; }
     .skill-pill {
       font-size: 12.5px;
       padding: 5px 10px;
       border-radius: 7px;
       background: rgba(148, 163, 184, 0.08);
       border: 1px solid var(--border);
-      color: var(--text);
       font-weight: 500;
     }
 
     /* Two Column: Education + Achievements */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .timeline { display: flex; flex-direction: column; gap: 14px; }
     .t-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -524,24 +550,12 @@
       border-radius: 12px;
       padding: 16px 18px;
     }
-    .t-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
+    .t-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
     .t-title { font-weight: 700; font-size: 15px; }
     .t-meta { font-size: 12.5px; color: var(--accent-bright); font-weight: 600; white-space: nowrap; }
     .t-sub { font-size: 13.5px; color: var(--muted); }
 
-    /* Coding Profiles */
-    .profiles-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-top: 24px;
-    }
+    .profiles-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; }
     .profile-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -552,14 +566,10 @@
       align-items: center;
       transition: all 0.18s;
     }
-    .profile-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
+    .profile-card:hover { border-color: var(--accent); transform: translateY(-2px); }
     .profile-name { font-weight: 700; font-size: 15px; }
     .profile-handle { font-size: 12.5px; color: var(--muted); }
 
-    /* Footer / Contact */
     .contact-box {
       background: linear-gradient(135deg, var(--card) 0%, var(--accent-glow) 100%);
       border: 1px solid var(--border-strong);
@@ -571,14 +581,53 @@
       flex-wrap: wrap;
       gap: 24px;
     }
-    footer {
-      padding: 32px 0;
-      text-align: center;
-      color: var(--subtle);
-      font-size: 13px;
-    }
+    footer { padding: 32px 0; text-align: center; color: var(--subtle); font-size: 13px; }
 
-    /* Toast */
+    /* Command Palette Modal (Cmd+K) */
+    .cmd-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 12vh;
+      z-index: 200;
+    }
+    .cmd-backdrop.open { display: flex; }
+    .cmd-modal {
+      width: min(560px, 92vw);
+      background: var(--card-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .cmd-input {
+      width: 100%;
+      padding: 16px 20px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+    .cmd-list { max-height: 300px; overflow-y: auto; padding: 8px; }
+    .cmd-item {
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .cmd-item:hover { background: var(--accent-glow); color: var(--accent-bright); }
+    .cmd-hint { font-size: 11.5px; color: var(--subtle); }
+
     .toast {
       position: fixed;
       bottom: 24px;
@@ -598,12 +647,7 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Reveal animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.45s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 900px) {
@@ -613,13 +657,15 @@
       .nav-links { display: none; }
     }
     @media (max-width: 540px) {
-      .metrics-bar, .bento-grid, .skills-grid, .profiles-grid { grid-template-columns: 1fr; }
+      .metrics-bar, .bento-grid, .skills-grid, .profiles-grid, .sim-grid { grid-template-columns: 1fr; }
       .hero { padding: 48px 0 36px; }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
   <div class="bg-mesh"></div>
+  <div class="spotlight" id="spotlight"></div>
 
   <nav>
     <div class="container nav-inner">
@@ -632,6 +678,7 @@
           <a href="#background">Background</a>
           <a href="#contact">Contact</a>
         </div>
+        <button class="cmd-trigger" id="openCmdBtn">⌘ Search <span class="kbd">⌘K</span></button>
         <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☀️ Light</button>
       </div>
     </div>
@@ -642,9 +689,12 @@
       <div class="hero-grid">
         <div>
           <div class="status-pill"><span class="pulse"></span> Open to SWE &amp; Full-Stack Internships</div>
-          <h1>Eimun Akit Purti<br/><span class="grad-text">Full-Stack &amp; Mobile Engineer.</span></h1>
+          <h1>
+            Eimun Akit Purti<br/>
+            <span class="grad-text" id="typeTarget">I build offline-first apps</span><span class="type-cursor"></span>
+          </h1>
           <p class="hero-sub">
-            Computer Science undergrad at <strong>Polaris School of Technology, Bengaluru</strong> (8.87 SGPA). I engineer offline-first mobile apps, low-latency backend proxies, and clean, tested product systems.
+            Computer Science undergrad at <strong>Polaris School of Technology, Bengaluru</strong> (8.87 SGPA). I engineer offline-first mobile systems, sub-100ms backend caches, and tested full-stack products.
           </p>
           <div class="cta-row">
             <a class="btn primary" href="#projects">Explore Projects ↓</a>
@@ -654,22 +704,24 @@
           </div>
         </div>
 
+        <!-- Interactive Terminal Widget -->
         <div class="terminal-card">
           <div class="term-bar">
             <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-            <span class="mono">eimun.profile.json</span>
+            <span class="mono">interactive — eimun.sh</span>
           </div>
-          <pre class="term-body mono">{
-  <span class="k">"name"</span>: <span class="s">"Eimun Akit Purti"</span>,
-  <span class="k">"location"</span>: <span class="s">"Bengaluru, India"</span>,
-  <span class="k">"degree"</span>: <span class="s">"B.Tech CSE (2025–2029)"</span>,
-  <span class="k">"sgpa"</span>: <span class="n">8.87</span>,
-  <span class="k">"coreStack"</span>: [
-    <span class="s">"React.js"</span>, <span class="s">"React Native"</span>,
-    <span class="s">"Node.js"</span>, <span class="s">"Python"</span>, <span class="s">"SQLite/PostgreSQL"</span>
-  ],
-  <span class="k">"highlight"</span>: <span class="s">"3rd Place @ Lyzr Agentathon"</span>
-}</pre>
+          <div class="term-chips">
+            <button class="t-chip" data-cmd="whoami">whoami</button>
+            <button class="t-chip" data-cmd="projects">projects</button>
+            <button class="t-chip" data-cmd="stack">stack</button>
+            <button class="t-chip" data-cmd="awards">awards</button>
+            <button class="t-chip" data-cmd="clear">clear</button>
+          </div>
+          <div class="term-output mono" id="termOutput"></div>
+          <form class="term-input-row" id="termForm">
+            <span class="term-prompt mono">eimun@blr:~$</span>
+            <input class="term-input" id="termInput" type="text" placeholder="Type 'help', 'projects', or 'awards'..." autocomplete="off" />
+          </form>
         </div>
       </div>
 
@@ -710,8 +762,8 @@
       </div>
 
       <div class="projects-grid">
-        <!-- Flagship Featured Project -->
-        <article class="proj-card featured" data-category="mobile fullstack">
+        <!-- Flagship Featured Project + Interactive Route Simulator -->
+        <article class="proj-card featured tilt-card" data-category="mobile fullstack">
           <div>
             <div class="proj-top">
               <h3 class="proj-title">TravelBuddy (TravelJournal) — Offline-First Urban Transit &amp; City Companion</h3>
@@ -720,18 +772,40 @@
             <p class="proj-desc">
               A pan-India multi-modal transit router, government-gazetted RTO fare protection shield, and living heritage companion engineered for travelers in unfamiliar cities and zero-signal zones.
             </p>
-            <ul class="proj-bullets">
-              <li><strong>End-to-End Milestones:</strong> Connects Walk, Auto, Metro &amp; Suburban Rail across 12 cities with exact boarding platforms and interchange guidance at 0ms local latency.</li>
-              <li><strong>RTO Anti-Scam Engine:</strong> Pure-JS fare formulas + night surcharges + SQLite wallet converting rupees saved into regional street food &amp; CO₂ metrics.</li>
-              <li><strong>Offline + Live Resilience:</strong> 5 SQLite migrations (Repository pattern), OSRM road polylines with 1.34× fallback, Photon/Overpass/Foursquare place search.</li>
-              <li><strong>Quality &amp; Cloud Ops:</strong> 22 Jest suites (160+ tests, &gt;80% domain coverage), deployed on Vultr Ubuntu VPS with Nginx &amp; Let&rsquo;s Encrypt HTTPS + Android APK.</li>
-            </ul>
+
+            <!-- Interactive Live City & Tariff Preview -->
+            <div class="sim-box">
+              <div class="sim-header">
+                <span class="sim-title">⚡ Live RTO &amp; Transit Preview (Try Switching Cities)</span>
+                <div class="sim-cities">
+                  <button class="sim-city-btn active" data-city="blr">Bengaluru</button>
+                  <button class="sim-city-btn" data-city="del">Delhi NCR</button>
+                  <button class="sim-city-btn" data-city="bom">Mumbai</button>
+                  <button class="sim-city-btn" data-city="jai">Jaipur</button>
+                </div>
+              </div>
+              <div class="sim-grid" id="simGrid">
+                <div class="sim-stat">
+                  <div class="sim-stat-lbl">Transit Network</div>
+                  <div class="sim-stat-val" id="simTransit">Namma Metro + BMTC</div>
+                </div>
+                <div class="sim-stat">
+                  <div class="sim-stat-lbl">Official RTO Auto Meter</div>
+                  <div class="sim-stat-val" id="simFare">₹36 base + ₹18/km (1.5× night)</div>
+                </div>
+                <div class="sim-stat">
+                  <div class="sim-stat-lbl">Local Savings Equivalent</div>
+                  <div class="sim-stat-val" id="simFood">1 Benne Masala Dosa + Coffee</div>
+                </div>
+              </div>
+            </div>
+
             <div class="tags">
               <span class="tag">React Native 0.88</span>
               <span class="tag">Expo SDK 58</span>
-              <span class="tag">SQLite</span>
+              <span class="tag">SQLite (5 Migrations)</span>
               <span class="tag">OSRM &amp; OpenStreetMap</span>
-              <span class="tag">Jest</span>
+              <span class="tag">22 Jest Suites</span>
               <span class="tag">Vultr • Nginx • Certbot</span>
             </div>
           </div>
@@ -743,7 +817,7 @@
         </article>
 
         <!-- Trendora -->
-        <article class="proj-card" data-category="fullstack">
+        <article class="proj-card tilt-card" data-category="fullstack">
           <div>
             <div class="proj-top">
               <h3 class="proj-title">Trendora — Data Intelligence Platform</h3>
@@ -767,7 +841,7 @@
         </article>
 
         <!-- SYNCLY -->
-        <article class="proj-card" data-category="fullstack">
+        <article class="proj-card tilt-card" data-category="fullstack">
           <div>
             <div class="proj-top">
               <h3 class="proj-title">SYNCLY — Workflow &amp; Task Engine</h3>
@@ -790,7 +864,7 @@
         </article>
 
         <!-- GitLink -->
-        <article class="proj-card featured" data-category="ai fullstack" style="background: var(--card);">
+        <article class="proj-card featured tilt-card" data-category="ai fullstack" style="background: var(--card);">
           <div>
             <div class="proj-top">
               <h3 class="proj-title">GitLink — Automated Developer Profile Evaluator</h3>
@@ -965,31 +1039,19 @@
 
       <div class="profiles-grid">
         <a class="profile-card" href="https://github.com/eimun" target="_blank" rel="noreferrer">
-          <div>
-            <div class="profile-name">GitHub</div>
-            <div class="profile-handle mono">@eimun</div>
-          </div>
+          <div><div class="profile-name">GitHub</div><div class="profile-handle mono">@eimun</div></div>
           <span>↗</span>
         </a>
         <a class="profile-card" href="https://leetcode.com/u/Eimun/" target="_blank" rel="noreferrer">
-          <div>
-            <div class="profile-name">LeetCode</div>
-            <div class="profile-handle mono">u/Eimun</div>
-          </div>
+          <div><div class="profile-name">LeetCode</div><div class="profile-handle mono">u/Eimun</div></div>
           <span>↗</span>
         </a>
         <a class="profile-card" href="https://www.codechef.com/users/eimun_07" target="_blank" rel="noreferrer">
-          <div>
-            <div class="profile-name">CodeChef</div>
-            <div class="profile-handle mono">@eimun_07</div>
-          </div>
+          <div><div class="profile-name">CodeChef</div><div class="profile-handle mono">@eimun_07</div></div>
           <span>↗</span>
         </a>
         <a class="profile-card" href="https://www.linkedin.com/in/eimun-purti" target="_blank" rel="noreferrer">
-          <div>
-            <div class="profile-name">LinkedIn</div>
-            <div class="profile-handle mono">in/eimun-purti</div>
-          </div>
+          <div><div class="profile-name">LinkedIn</div><div class="profile-handle mono">in/eimun-purti</div></div>
           <span>↗</span>
         </a>
       </div>
@@ -1014,33 +1076,137 @@
 
   <footer>
     <div class="container">
-      Designed &amp; engineered by <strong>Eimun Akit Purti</strong> &bull; Hosted on GitHub Pages
+      Designed &amp; engineered by <strong>Eimun Akit Purti</strong> &bull; Press <span class="kbd">⌘K</span> for quick navigation
     </div>
   </footer>
 
-  <div class="toast" id="toast">Email copied to clipboard!</div>
+  <!-- Command Palette Modal -->
+  <div class="cmd-backdrop" id="cmdBackdrop">
+    <div class="cmd-modal">
+      <input class="cmd-input" id="cmdSearch" type="text" placeholder="Type a command or destination (e.g. TravelBuddy, LeetCode, Theme)..." />
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard!</div>
 
   <script>
-    // Theme toggle
+    // 1. Scroll progress + cursor spotlight
+    const progressEl = document.getElementById('scrollProgress');
+    const spotlight = document.getElementById('spotlight');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.width = h > 0 ? `${(window.scrollY / h) * 100}%` : '0%';
+    });
+    window.addEventListener('mousemove', (e) => {
+      spotlight.style.setProperty('--mx', `${e.clientX}px`);
+      spotlight.style.setProperty('--my', `${e.clientY}px`);
+    });
+
+    // 2. Typewriter hero tagline
+    const phrases = [
+      'I build offline-first apps',
+      'I engineer sub-100ms backends',
+      'I ship tested full-stack systems',
+      'I solve urban transit friction'
+    ];
+    let pIdx = 0, cIdx = 0, deleting = false;
+    const typeEl = document.getElementById('typeTarget');
+    function tickType() {
+      const word = phrases[pIdx];
+      typeEl.textContent = deleting ? word.slice(0, --cIdx) : word.slice(0, ++cIdx);
+      let delay = deleting ? 36 : 65;
+      if (!deleting && cIdx === word.length) {
+        delay = 1700;
+        deleting = true;
+      } else if (deleting && cIdx === 0) {
+        deleting = false;
+        pIdx = (pIdx + 1) % phrases.length;
+        delay = 300;
+      }
+      setTimeout(tickType, delay);
+    }
+    setTimeout(tickType, 1600);
+
+    // 3. Interactive Terminal
+    const termOutput = document.getElementById('termOutput');
+    const termInput = document.getElementById('termInput');
+    const cmdResponses = {
+      whoami: 'Eimun Akit Purti — B.Tech CSE @ Polaris School of Technology (8.87 SGPA).\nLocation: Bengaluru, India | Open to SWE & Full-Stack Internships.',
+      projects: '1. TravelBuddy (12 cities, offline-first, Vultr HTTPS)\n2. Trendora (<100ms PostgreSQL analytics proxy)\n3. SYNCLY (Zero-dep JS Pub-Sub + Undo/Redo)\n4. GitLink (3rd Place @ Lyzr Agentathon)',
+      stack: 'Frontend: React.js, React Native, Expo, Tailwind\nBackend: Node.js, Express, Flask, PostgreSQL, SQLite\nCloud & QA: Vultr VPS, Nginx, Certbot SSL, Jest (160+ tests)',
+      awards: '🏆 3rd Place Nationwide — Lyzr Agentathon 2026 (₹40,000)\n⚡ Organizing Committee — Vibeathon (1,200+ attendees)',
+      help: 'Available commands: whoami, projects, stack, awards, clear'
+    };
+
+    function runTerm(cmd) {
+      const clean = cmd.trim().toLowerCase();
+      if (!clean) return;
+      if (clean === 'clear') { termOutput.textContent = ''; return; }
+      const reply = cmdResponses[clean] || `Command not found: '${clean}'. Try 'help', 'whoami', 'projects', or 'awards'.`;
+      termOutput.textContent += (termOutput.textContent ? '\n\n' : '') + `$ ${clean}\n${reply}`;
+      termOutput.scrollTop = termOutput.scrollHeight;
+    }
+    runTerm('whoami');
+    document.querySelectorAll('.t-chip').forEach(ch => ch.addEventListener('click', () => runTerm(ch.dataset.cmd)));
+    document.getElementById('termForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runTerm(termInput.value);
+      termInput.value = '';
+    });
+
+    // 4. TravelBuddy Live Simulator
+    const cityData = {
+      blr: { transit: 'Namma Metro + BMTC', fare: '₹36 base + ₹18/km (1.5× night)', food: '1 Benne Masala Dosa + Coffee' },
+      del: { transit: 'Delhi Metro (DMRC) + DTC', fare: '₹30 base + ₹11/km (1.25× night)', food: '2 Chole Bhature Plates' },
+      bom: { transit: 'Mumbai Local + BEST + Metro', fare: '₹27 base + ₹18.22/km (1.25× night)', food: '4 Vada Pavs + Cutting Chai' },
+      jai: { transit: 'Jaipur Metro + JCTSL', fare: 'Official Regional Auto Slabs', food: '2 Pyaaz Kachoris + Lassi' }
+    };
+    document.querySelectorAll('.sim-city-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sim-city-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const d = cityData[btn.dataset.city];
+        document.getElementById('simTransit').textContent = d.transit;
+        document.getElementById('simFare').textContent = d.fare;
+        document.getElementById('simFood').textContent = d.food;
+      });
+    });
+
+    // 5. Subtle 3D tilt on project cards
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width - 0.5) * 4;
+        const y = ((e.clientY - rect.top) / rect.height - 0.5) * -4;
+        card.style.transform = `rotateX(${y}deg) rotateY(${x}deg) translateY(-2px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // 6. Theme toggle + Email copy
     const themeBtn = document.getElementById('themeToggle');
     const html = document.documentElement;
-    themeBtn.addEventListener('click', () => {
+    function toggleTheme() {
       const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       html.setAttribute('data-theme', next);
       themeBtn.textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
-    });
+    }
+    themeBtn.addEventListener('click', toggleTheme);
 
-    // Copy email
     const toast = document.getElementById('toast');
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
     document.getElementById('copyEmailBtn').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText('eimunakitpurti.2004@gmail.com');
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2200);
-      } catch {}
+      try { await navigator.clipboard.writeText('eimunakitpurti.2004@gmail.com'); showToast('Email copied!'); } catch {}
     });
 
-    // Project category filter
+    // 7. Project filters
     const filterBtns = document.querySelectorAll('.filter-btn');
     const projCards = document.querySelectorAll('.proj-card');
     filterBtns.forEach(btn => {
@@ -1049,17 +1215,48 @@
         btn.classList.add('active');
         const filter = btn.dataset.filter;
         projCards.forEach(card => {
-          const cats = card.dataset.category || '';
-          card.style.display = (filter === 'all' || cats.includes(filter)) ? 'flex' : 'none';
+          card.style.display = (filter === 'all' || (card.dataset.category || '').includes(filter)) ? 'flex' : 'none';
         });
       });
     });
 
-    // Scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) e.target.classList.add('visible');
+    // 8. Command Palette (Cmd+K / Ctrl+K)
+    const cmdActions = [
+      { label: '🚀 Open TravelBuddy (Vultr Live)', hint: 'External', run: () => window.open('https://65.20.92.151.sslip.io', '_blank') },
+      { label: '📊 Open Trendora Live Demo', hint: 'External', run: () => window.open('https://trendora-ojt.vercel.app/', '_blank') },
+      { label: '⚡ Open SYNCLY Live Demo', hint: 'External', run: () => window.open('https://ambitiousaura.github.io/Ojt-Project/', '_blank') },
+      { label: '💻 GitHub Profile (@eimun)', hint: 'External', run: () => window.open('https://github.com/eimun', '_blank') },
+      { label: '🧩 LeetCode Profile', hint: 'External', run: () => window.open('https://leetcode.com/u/Eimun/', '_blank') },
+      { label: '🍴 CodeChef Profile', hint: 'External', run: () => window.open('https://www.codechef.com/users/eimun_07', '_blank') },
+      { label: '🔗 LinkedIn Profile', hint: 'External', run: () => window.open('https://www.linkedin.com/in/eimun-purti', '_blank') },
+      { label: '📋 Copy Email Address', hint: 'Action', run: () => { navigator.clipboard.writeText('eimunakitpurti.2004@gmail.com'); showToast('Email copied!'); } },
+      { label: '🎨 Toggle Light / Dark Theme', hint: 'Action', run: toggleTheme }
+    ];
+    const backdrop = document.getElementById('cmdBackdrop');
+    const cmdSearch = document.getElementById('cmdSearch');
+    const cmdList = document.getElementById('cmdList');
+    function renderCmds(q = '') {
+      cmdList.innerHTML = '';
+      cmdActions.filter(a => a.label.toLowerCase().includes(q.toLowerCase())).forEach(a => {
+        const div = document.createElement('div');
+        div.className = 'cmd-item';
+        div.innerHTML = `<span>${a.label}</span><span class="cmd-hint">${a.hint}</span>`;
+        div.addEventListener('click', () => { a.run(); backdrop.classList.remove('open'); });
+        cmdList.appendChild(div);
       });
+    }
+    function openCmd() { backdrop.classList.add('open'); renderCmds(''); cmdSearch.value = ''; cmdSearch.focus(); }
+    document.getElementById('openCmdBtn').addEventListener('click', openCmd);
+    cmdSearch.addEventListener('input', () => renderCmds(cmdSearch.value));
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.classList.remove('open'); });
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+      if (e.key === 'Escape') backdrop.classList.remove('open');
+    });
+
+    // 9. Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
